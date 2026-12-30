@@ -1,0 +1,231 @@
+CCNA Notes---
+Introduction:
+networking is the construction, design and use of network including the cabling, hub, bridge, router, switch and so forth the selection and use of telecommunication protocol and computer software's for using, and managing the network and the establishment of operation policies and procedures related to network is called networking.
+
+
+Router is WAN device
+Switch is LAN device
+
+Broad cast----one to all
+multicast --one to many
+anycast-----browsing, google, Gmail, some time some websites are open slowly, and its when nearest server session are full then automatically it will route to the 2nd nearest server called anycast 
+unicast----one to one
+
+IP Address
+IP Address is a unique identifier of a device 
+
+IP subnetting
+/30
+
+128  64 32 16 8 4 2 1
+
+
+255.255.255.0/24
+11111111.11111111.11111111.11111100/30
+255.255.255.253 subnet mask
+No of Ip address 2^ host bit -2
+4-2=2 ip address
+2^net bits jitney liye ha No of block otny hongy
+No of blocks=64
+
+/29
+255.255.255.11111000/29
+255.255.255.249
+No of blocks
+2^5=32
+No ip address==2^No of host-2
+2^3-2===8-2=6
+
+/26
+Subnet mask?
+block size?
+ip addrssess?
+255.255.11111111.11000000
+255.255.255.192 subnet mask
+No ip blocks?
+2^2=4
+No of ip address
+2^no of hosts-2
+(2^6-2)64-2=62
+
+/28
+255.255.255.240/28
+255.255.255.11110000
+2^4=16 no of block
+2^4-2=14 valid ip
+-------------------
+=========================================================
+Router Modes
+User Mode:
+Look Only Mode
+user Mode
+level 1 mode 
+EXEC Mode:
+
+Level 15 Mode
+Router date and time change, show commands are showing in this mode,
+Router#set clock 11:22:12 18 Nov 2026 
+
+Global Configuration mode:
+we can configure our router in this mode 
+
+Line Console Password
+>Line console 0
+>Password 1234
+>Login 
+Basic Talent configuration:
+
+>>>>
+configure terminal
+enable secrete (Passwd)
+Line consol 0
+password (passwd)
+login
+exit
+=========================
+telnet
+line vty 0 15 
+password (passwd)
+login exit 
+===================
+Privileged mode password 
+Encrypted password
+
+(Config)#enable secret password (abc)
+==============================
+SSH
+hostnem Switch-1
+ip domain-name Anthing.com
+crypto key generate rsa 
+then local configuration for username 
+username Luqman secret (passwd)
+line vty 0 4
+login local  
+
+STP(Spanning Tree Protcol)
+-----------------------------
+it is used to provide redundancy or backup in network.it used to avoid loop in network.
+there are some important terms used in STP
+1.Root bridge
+2.Non RB
+3.Designated port----forwarding port
+4.Root port------------forwarding port
+5.Non DP---------------Blocking port
+
+STP Algorithms:
+1)1RB / network----Elected based on Election which is Priority (32768)and MAC address Smaller address port become Root Bridge.
+
+2)1DP /segment (a part of network where devices or connected 
+3)1Rp/NRB
+
+BPDU(Bridge Protocol data unit) used to protect unauthorized port to become Root bridge called Root Guard. 
+
+1st Example:  
+
+
+
+
+
+
+-------------------------------------------
+DHCP 
+It is a protocol used to assign iP, DNS, Defualt gateway, and subnet mask automatically,
+it use UDP port no 67 used by Server 
+68 used by client 
+Used DORA process to assign IPs
+A broadcast message send across the network
+
+*Discover :Send by client to discover DHCP server in a network 
+*Offer :send by Server to offer available IP and TCP settings (sebnet, DG, DNS) to client
+*Request :send by client to get IP address
+*Acknowledgment :send by Server IP address successfully assign to System
+
+It provide IP for 24hrs after 24hrs leased obtained time will expire and ip address will be 
+renew also when 50% of leased time it will renew leased time and send request to DHCP server
+it depend upon OS windows are 7 days and Wifi is for 24Hrs
+(ipconfig /all) command used to check all these thing in Windows CMD
+
+---------------------------------------
+802.1Q trunking protocol used for vlan
+no tag in vlan is called native valn 
+STP/ RSTP 
+EtherChannel 
+Active passive LAC P 
+PAGP desirable auto 
+
+-------------------------------------
+- 
+DHCp serer configuration
+en 
+conf t
+int gig0/0
+ip add 192.169.10.1 255.255.255.0
+ip dhcp pool <pool name>
+network 192.168.10.1
+default-router 192.10.1
+dns-server 8.8.8.8
+exit
+if excluded rang
+ip dhcp excluded-address 192.168.10.20 192.168.10.30
+exit
+show ip dhcp binding(store mac of systems)
+ip dhcp biniding
+-------------------------------------
+
+
+BGP Messages Types
+1.open (open msg will sent only until neighborship comes up after that bgp will not send bgp open msg)
+Open messages are sent to check the Neighborship perameters, version, AS no, Sequence number(passwd,TTL),source IP 
+if there is any issue with the above information the BGP states will become idle.
+
+2.Keep alive(keep alive messages to discover that neighbor is alive or not )
+
+3.update (NLRI/Prefix if any prefix info can be share it will be through the update messages e.g Withdrwan router or add route and path attribute  and throuth that it pick the best path)
+
+4.notification (indicate if bgp is break why??)
+ 
+5.Route-Refresh( if any info need from Peer/router then route-refresh messages will be send)
+
+BGP session states
+idle( the Idle state is the initial state of a BGP peer connection.)
+- The router is not yet trying to establish a TCP connection with the peer.
+- It is waiting for a start event (like a manual "start" command or a restart).
+connect(- The router initiates a TCP connection to the peer (port 179).
+- It is waiting for the TCP handshake to complete.
+- If TCP succeeds, it moves to OpenSent.
+- If TCP fails (e.g. no route, peer down), it moves back to Active and retries.)
+- It is sending TCP SYN.
+
+active(- The router is trying hard to establish the TCP connection (port 179).
+- It failed to connect earlier (maybe in Connect state).
+- It is retrying the TCP connection now.
+- If TCP succeeds this time, it moves to OpenSent.
+- If it keeps failing, it stays in Active and retries periodically.)
+opensent (- The TCP connection is established (TCP 3-way handshake done).
+- The router sent an OPEN message to the peer.
+- It is waiting for the peer's OPEN message.
+- If peer's OPEN is OK, it moves to OpenConfirm.
+- If OPEN has errors (e.g. wrong AS#), it moves to Idle and closes TCP.)
+- The router is negotiating BGP parameters (like version, AS#, timers).
+- It checks the peer's OPEN message.
+
+opencofirm(- The router received the peer's OPEN message and it's valid.
+- The router sent a KEEPALIVE message.
+- It is waiting for the peer's KEEPALIVE.
+- If peer sends KEEPALIVE, it moves to Established.
+- If issues (e.g. hold timer expires), it moves to Idle.
+
+In OpenConfirm:
+- The router is almost ready to exchange routes.
+- It confirmed the BGP session parameters.)
+Established
+- The router received the peer's KEEPALIVE.
+- The BGP session is UP.
+- Routes are being exchanged (UPDATE messages).
+- KEEPALIVEs are sent periodically (default 60s).
+- If issues (e.g. hold timer expires), it moves to Idle
+
+Loop Avoidance Mechanism
+suppose we have 3 Routers R1, R2, R3 if R1 has some routes to share with r2, then r2 will never share these update to R3 thats how bgp avoid loop, but if we want to share routes with R3 then we can use route reflector mechanism. 
+
+Next Hop Rule:
